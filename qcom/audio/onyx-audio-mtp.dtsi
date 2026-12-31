@@ -1,6 +1,15 @@
 #include "tuna-audio-mtp.dtsi"
 #include "onyx-audio-pinctrl.dtsi"
 
+/*
+ * A read of the audio DSP from memory that is not mapped any more is stopped
+ * by the SMMU and written to the log. It must not take the whole phone down.
+ * sun.dtsi does the same for this context bank (cnss_audio_iommu_group0).
+ */
+&msm_audio_ion {
+	qcom,iommu-faults = "non-fatal";
+};
+
 &lpass_cdc {
     qcom,num-macros = <3>;
 };
